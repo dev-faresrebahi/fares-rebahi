@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta name="description" content="FARES REBAHI — عالم السيارات الفاخرة، قصصها وتفاصيلها ومحتوى بصري بالعربية والإنجليزية.">
+  <meta name="author" content="FARES REBAHI">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FARES REBAHI | Luxury Automotive">
+  <meta property="og:description" content="عالم السيارات الفاخرة، قصصها وتفاصيلها.">
+  <meta property="og:image" content="assets/images/hero.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <title>فارس رباحي | FARES REBAHI</title>
+  <meta name="claude:search" content="Personal luxury car website for Fares Rebahi with an animated tachometer hero, featured cars, a TikTok section and contact links. Available in Arabic and English with a language toggle. Dark gold and red theme.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;600;900&family=Manrope:wght@400;600;800&family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+  <style>
+/* ===== Theme ===== */
+:root {
+  --bg: #0a0a0b;
+  --panel: #131317;
+  --text: #efe6d2;
+  --muted: #9b9486;
+  --line: rgba(239, 230, 210, 0.12);
+  --amber: #f4b544;
+  --redline: #ff4a2e;
+  --fh: 'Unbounded', sans-serif;
+  --fb: 'Manrope', sans-serif;
+}
+
+/* Arabic uses its own type pairing */
+html[lang="ar"] {
+  --fh: 'Reem Kufi', sans-serif;
+  --fb: 'Tajawal', sans-serif;
+}
+
+/* ===== Base ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--fb);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { font-family: var(--fh); font-weight: 900; line-height: 1.1; }
+section { padding: 120px 6vw; }
+h2 { font-size: clamp(2rem, 5vw, 4rem); margin-bottom: 48px; }
+
+/* ===== Custom cursor (only on mouse devices) ===== */
+.cursor {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--amber);
+  pointer-events: none;
+  z-index: 999;
+  transform: translate(-50%, -50%);
+  display: none;
+  transition: width 0.35s, height 0.35s, background 0.35s;
+}
+.cursor.active {
+  width: 56px;
+  height: 56px;
+  background: transparent;
+  border: 1px solid var(--amber);
+}
+@media (hover: hover) and (pointer: fine) {
+  body, a, button { cursor: none; }
+  .cursor { display: block; }
+}
+
+/* ===== Navigation ===== */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 6vw;
+  z-index: 50;
+  transition: background 0.4s, padding 0.4s, border-color 0.4s;
+  border-bottom: 1px solid transparent;
+}
+.nav.scrolled {
+  background: rgba(10, 10, 11, 0.85);
+  backdrop-filter: blur(12px);
+  padding-block: 14px;
+  border-bottom-color: var(--line);
+}
+.logo {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 900;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+}
+.nav-links { display: flex; gap: 30px; font-size: 0.95rem; color: var(--muted); }
+.nav-controls { display: flex; align-items: center; gap: 10px; }
+.menu-btn { display: none; background: transparent; color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; font: inherit; cursor: pointer; }
+.nav-links a { transition: color 0.3s; }
+.nav-links a:hover { color: var(--text); }
+.lang-btn {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.3s, color 0.3s;
+}
+.lang-btn:hover { border-color: var(--amber); color: var(--amber); }
+
+/* ===== Hero ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 150px 6vw 90px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at 70% 50%, transparent 0%, var(--bg) 72%);
+}
+.hero-visual { position: absolute; inset: 0; z-index: -2; }
+.hero-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.3;
+  filter: grayscale(0.3) contrast(1.1);
+}
+
+/* The signature element: a tachometer that sweeps up to the redline */
+.dial {
+  position: absolute;
+  inset-inline-end: -8vw;
+  top: 50%;
+  width: min(56vw, 620px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  z-index: -1;
+  opacity: 0.55;
+}
+.dial svg { width: 100%; height: 100%; overflow: visible; }
+.dial circle, .dial line { transform-origin: 200px 200px; }
+.dial-track,
+.dial-progress,
+.dial-redline {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+  transform: rotate(135deg);
+}
+.dial-track { stroke: rgba(239, 230, 210, 0.12); stroke-dasharray: 75 100; }
+.dial-progress {
+  stroke: var(--amber);
+  stroke-dasharray: 0 100;
+  transition: stroke-dasharray 2.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dial.live .dial-progress { stroke-dasharray: 66 100; }
+.dial-redline {
+  stroke: var(--redline);
+  stroke-dasharray: 15 100;
+  stroke-dashoffset: -60;
+  filter: drop-shadow(0 0 10px rgba(255, 74, 46, 0.6));
+}
+.needle {
+  stroke: var(--text);
+  stroke-width: 4;
+  stroke-linecap: round;
+  transform: rotate(-135deg);
+  transition: transform 2.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dial.live .needle { transform: rotate(100deg); }
+.hub { fill: var(--amber); }
+
+.hero-text { position: relative; max-width: 640px; z-index: 1; }
+.kicker { color: var(--amber); font-size: 1rem; margin-bottom: 18px; }
+.wordmark {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(3rem, 10vw, 8.5rem);
+  letter-spacing: -0.02em;
+  display: flex;
+  flex-direction: column;
+  line-height: 0.92;
+}
+.wordmark .outline { color: transparent; -webkit-text-stroke: 1.5px var(--amber); }
+.lede { margin: 28px 0 36px; color: var(--muted); max-width: 44ch; font-size: 1.1rem; }
+.actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-block;
+  padding: 15px 30px;
+  border-radius: 999px;
+  background: var(--amber);
+  color: #0a0a0b;
+  font-weight: 800;
+  font-family: var(--fb);
+  transition: transform 0.3s, box-shadow 0.3s, color 0.3s, border-color 0.3s;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 14px 40px -10px rgba(244, 181, 68, 0.6); }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.btn.ghost:hover { border-color: var(--amber); color: var(--amber); box-shadow: none; }
+
+/* ===== Stats ===== */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 56px 6vw;
+  border-block: 1px solid var(--line);
+  text-align: center;
+}
+.stats b {
+  display: block;
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  color: var(--amber);
+}
+.stats span { color: var(--muted); font-size: 0.95rem; }
+
+/* ===== About ===== */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 60px;
+  align-items: start;
+}
+.about h2 { margin: 0; }
+.about p { color: var(--muted); font-size: 1.12rem; margin-bottom: 22px; max-width: 60ch; }
+
+/* ===== Garage: editorial rows, not a card grid ===== */
+.car {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 56px;
+  align-items: center;
+  padding: 70px 0;
+  border-top: 1px solid var(--line);
+}
+.car:nth-of-type(even) { grid-template-columns: 5fr 7fr; }
+.car:nth-of-type(even) .car-media { order: 2; }
+
+.car-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: radial-gradient(circle at 60% 40%, #2a2316, #0f0f12 70%);
+}
+.car-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.car:hover .car-media img { transform: scale(1.05); }
+.car-fallback {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  text-align: center;
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(1rem, 2.5vw, 1.6rem);
+  color: rgba(239, 230, 210, 0.35);
+}
+.brand { color: var(--amber); font-size: 0.95rem; margin-bottom: 6px; }
+.car h3 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); margin-bottom: 16px; }
+.car-text > p:last-child { color: var(--muted); max-width: 40ch; }
+
+/* ===== Content (TikTok) ===== */
+.content { background: var(--panel); border-block: 1px solid var(--line); }
+.content-inner {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.content h2 { margin-bottom: 20px; }
+.content p { color: var(--muted); margin-bottom: 32px; max-width: 44ch; }
+.phone {
+  justify-self: center;
+  width: min(280px, 70vw);
+  aspect-ratio: 9 / 16;
+  padding: 12px;
+  border-radius: 38px;
+  background: #1d1d22;
+  border: 1px solid var(--line);
+  box-shadow: 0 40px 80px -30px rgba(244, 181, 68, 0.25);
+}
+.phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 22px;
+  background: linear-gradient(160deg, #3a2a10, #0a0a0b 60%, #1b0f0a);
+  color: var(--amber);
+  font-family: 'Unbounded', sans-serif;
+  font-size: 0.85rem;
+}
+.phone-screen::before {
+  content: "";
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  translate: -30% -50%;
+  border-style: solid;
+  border-width: 18px 0 18px 30px;
+  border-color: transparent transparent transparent var(--amber);
+  opacity: 0.85;
+}
+
+/* ===== Contact ===== */
+.links { list-style: none; border-top: 1px solid var(--line); }
+.links li { border-bottom: 1px solid var(--line); }
+.links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 26px 4px;
+  transition: padding 0.4s, color 0.3s;
+}
+.links span {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.3rem, 3vw, 2.2rem);
+}
+.links small { color: var(--muted); font-size: 0.95rem; direction: ltr; }
+.links a:hover { padding-inline-start: 24px; color: var(--amber); }
+
+/* ===== Footer ===== */
+.footer {
+  display: flex;
+  justify-content: center;
+  padding: 40px 6vw;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ===== Scroll reveal ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s ease, transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal.in { opacity: 1; transform: none; }
+
+/* ===== Responsive ===== */
+@media (max-width: 860px) {
+  .menu-btn { display: inline-flex; }
+  .nav-links { display: none; position: absolute; top: 100%; inset-inline: 6vw; padding: 18px; background: rgba(10,10,11,.97); border: 1px solid var(--line); border-radius: 16px; flex-direction: column; gap: 16px; }
+  .nav-links.open { display: flex; }
+  .dial {
+    top: auto;
+    bottom: -4%;
+    inset-inline-end: -30vw;
+    width: 90vw;
+    transform: none;
+    opacity: 0.35;
+  }
+  .about,
+  .content-inner,
+  .car,
+  .car:nth-of-type(even) { grid-template-columns: 1fr; gap: 32px; }
+  .car:nth-of-type(even) .car-media { order: 0; }
+  section { padding: 90px 6vw; }
+}
+
+/* ===== Reduced motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+
+</style>
+</head>
+<body>
+  <div class="cursor" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a href="#home" class="logo">FARES REBAHI</a>
+    <nav class="nav-links" id="siteNav">
+      <a href="#about" data-i18n="nav_about"></a>
+      <a href="#garage" data-i18n="nav_garage"></a>
+      <a href="#content" data-i18n="nav_content"></a>
+      <a href="#contact" data-i18n="nav_contact"></a>
+    </nav>
+    <div class="nav-controls">
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open navigation">☰</button>
+      <button class="lang-btn" id="langBtn" type="button"></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-visual">
+        
+      </div>
+
+      <div class="dial" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <circle class="dial-track" cx="200" cy="200" r="170" pathLength="100"/>
+          <circle class="dial-progress" cx="200" cy="200" r="170" pathLength="100"/>
+          <circle class="dial-redline" cx="200" cy="200" r="170" pathLength="100"/>
+          <line class="needle" x1="200" y1="200" x2="200" y2="48"/>
+          <circle class="hub" cx="200" cy="200" r="9"/>
+        </svg>
+      </div>
+
+      <div class="hero-text">
+        <p class="kicker" data-i18n="hero_kicker"></p>
+        <h1 class="wordmark"><span>FARES</span><span class="outline">REBAHI</span></h1>
+        <p class="lede" data-i18n="hero_lede"></p>
+        <div class="actions">
+          <a href="#garage" class="btn" data-i18n="hero_btn1"></a>
+          <a href="#contact" class="btn ghost" data-i18n="hero_btn2"></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div><b data-count="3">0</b><span data-i18n="stat1"></span></div>
+      <div><b data-count="2">0</b><span data-i18n="stat2"></span></div>
+      <div><b data-count="1">0</b><span data-i18n="stat3"></span></div>
+    </section>
+
+    <section class="about" id="about">
+      <h2 data-i18n="about_title"></h2>
+      <div class="about-body">
+        <p class="reveal" data-i18n="about_p1"></p>
+        <p class="reveal" data-i18n="about_p2"></p>
+      </div>
+    </section>
+
+    <section class="garage" id="garage">
+      <h2 data-i18n="garage_title"></h2>
+
+      <article class="car reveal">
+        <div class="car-media">
+          <img src="assets/images/cullinan.webp" alt="سيارة SUV فاخرة سوداء بإضاءة ذهبية" loading="lazy">
+          <div class="car-fallback">Rolls-Royce Cullinan</div>
+          
+        </div>
+        <div class="car-text">
+          <p class="brand">Rolls-Royce</p>
+          <h3>Cullinan</h3>
+          <p data-i18n="car1"></p>
+        </div>
+      </article>
+
+      <article class="car reveal">
+        <div class="car-media">
+          <img src="assets/images/chiron.webp" alt="سيارة رياضية سوداء بإضاءة ذهبية" loading="lazy">
+          <div class="car-fallback">Bugatti Chiron</div>
+          
+        </div>
+        <div class="car-text">
+          <p class="brand">Bugatti</p>
+          <h3>Chiron</h3>
+          <p data-i18n="car2"></p>
+        </div>
+      </article>
+
+      <article class="car reveal">
+        <div class="car-media">
+          <img src="assets/images/aventador.webp" alt="سيارة سوبركار سوداء بإضاءة حمراء" loading="lazy">
+          <div class="car-fallback">Lamborghini Aventador</div>
+          
+        </div>
+        <div class="car-text">
+          <p class="brand">Lamborghini</p>
+          <h3>Aventador</h3>
+          <p data-i18n="car3"></p>
+        </div>
+      </article>
+    </section>
+
+    <section class="content" id="content">
+      <div class="content-inner reveal">
+        <div>
+          <h2 data-i18n="content_title"></h2>
+          <p data-i18n="content_p"></p>
+          <a class="btn" href="https://www.tiktok.com/@dev.faresrebahi" target="_blank" rel="noopener" data-i18n="content_btn"></a>
+        </div>
+        <div class="phone">
+          <div class="phone-screen"><span>@dev.faresrebahi</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2 data-i18n="contact_title"></h2>
+      <ul class="links">
+        <li><a href="https://www.tiktok.com/@dev.faresrebahi" target="_blank" rel="noopener"><span>TikTok</span><small>@dev.faresrebahi</small></a></li>
+        <li><a href="https://www.instagram.com/fares_rebba7i" target="_blank" rel="noopener"><span>Instagram</span><small>@fares_rebba7i</small></a></li>
+        <li><a href="https://www.linkedin.com/in/fares-rebahi-b46701457?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener"><span>LinkedIn</span><small>Fares Rebahi</small></a></li>
+        <li><a href="https://wa.me/213561893756" target="_blank" rel="noopener"><span>WhatsApp</span><small>+213 561 893 756</small></a></li>
+        <li><a href="mailto:dev.faresrebahi@gmail.com"><span>Email</span><small>dev.faresrebahi@gmail.com</small></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 FARES REBAHI</span>
+  </footer>
+
+  <script>
+/* ===== Translations ===== */
+const dict = {
+  ar: {
+    title: 'فارس رباحي | FARES REBAHI',
+    lang_btn: 'EN',
+    nav_about: 'عني',
+    nav_garage: 'المرآب',
+    nav_content: 'المحتوى',
+    nav_contact: 'تواصل',
+    hero_kicker: 'عالم السيارات الفاخرة',
+    hero_lede: 'أحكي قصص أفخم السيارات بعين تعشق التفاصيل، من انحناءة الهيكل إلى صوت المحرك.',
+    hero_btn1: 'استكشف المرآب',
+    hero_btn2: 'تواصل معي',
+    stat1: 'سيارات في المعرض',
+    stat2: 'لغتان متاحتان',
+    stat3: 'موقع شخصي',
+    about_title: 'الشغف يكمن في التفاصيل',
+    about_p1: 'أنا فارس، وعالم السيارات الفاخرة يشغل اهتمامي منذ سنوات. أرى قصة في كل انحناءة، وفناً في كل تفصيلة داخلية تستحق التوقف عندها.',
+    about_p2: 'أصنع محتوى يقرّب هذا العالم منك: جولات، تحليلات، ولحظات تشعرك وكأنك خلف المقود.',
+    garage_title: 'آلات مختارة بعناية',
+    car1: 'رمز الفخامة الحديثة: سيارة دفع رباعي بحجم الطموح وراحة لا تُضاهى.',
+    car2: 'قمة الهندسة والسرعة، تحفة صُنعت لتتجاوز كل حدّ.',
+    car3: 'خطوط جريئة وحضور لا يُنسى أينما حلّت.',
+    content_title: 'شاهد السيارات تحيا',
+    content_p: 'فيديوهات قصيرة، لقطات مقرّبة، وآراء صريحة عن أفخم السيارات في العالم.',
+    content_btn: 'تابعني على تيك توك',
+    contact_title: 'لنتحدث عن السيارات'
+  },
+  en: {
+    title: 'FARES REBAHI | Luxury Automotive',
+    lang_btn: 'عربي',
+    nav_about: 'About',
+    nav_garage: 'Garage',
+    nav_content: 'Content',
+    nav_contact: 'Contact',
+    hero_kicker: 'The luxury automotive world',
+    hero_lede: 'Telling the stories of the finest cars through an eye that loves detail, from the sweep of a body line to the voice of an engine.',
+    hero_btn1: 'Explore the garage',
+    hero_btn2: "Let's connect",
+    stat1: 'Cars featured',
+    stat2: 'Languages',
+    stat3: 'Personal website',
+    about_title: 'Passion lives in the details',
+    about_p1: "I'm Fares, and luxury cars have held my attention for years. I see a story in every curve and art in every interior detail worth stopping for.",
+    about_p2: 'I create content that brings this world closer: walkarounds, breakdowns, and moments that make you feel like you are behind the wheel.',
+    garage_title: 'Hand-picked machines',
+    car1: 'The modern icon of luxury: an SUV with the scale of ambition and comfort beyond compare.',
+    car2: 'The peak of engineering and speed, a masterpiece built to push past every limit.',
+    car3: 'Bold lines and a presence you never forget, wherever it arrives.',
+    content_title: 'Watch the cars come alive',
+    content_p: 'Short videos, close-up shots, and honest takes on the finest cars in the world.',
+    content_btn: 'Follow me on TikTok',
+    contact_title: "Let's talk cars"
+  }
+};
+
+/* ===== Language toggle ===== */
+const root = document.documentElement;
+const langBtn = document.getElementById('langBtn');
+let currentLang = 'ar';
+const menuBtn = document.getElementById('menuBtn');
+const siteNav = document.getElementById('siteNav');
+
+menuBtn.addEventListener('click', () => {
+  const isOpen = siteNav.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', String(isOpen));
+  menuBtn.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+});
+
+siteNav.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => {
+    siteNav.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  });
+});
+
+function applyLang(lang) {
+  currentLang = lang;
+  try { localStorage.setItem('fares-language', lang); } catch (_) {}
+  root.lang = lang;
+  root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = dict[lang].title;
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    el.textContent = dict[lang][el.dataset.i18n];
+  });
+  langBtn.textContent = dict[lang].lang_btn;
+}
+
+langBtn.addEventListener('click', () => {
+  applyLang(currentLang === 'ar' ? 'en' : 'ar');
+});
+let savedLang = 'ar';
+try {
+  const storedLang = localStorage.getItem('fares-language');
+  if (storedLang === 'ar' || storedLang === 'en') savedLang = storedLang;
+} catch (_) {}
+applyLang(savedLang);
+
+/* ===== Navbar background and hero parallax on scroll ===== */
+const nav = document.getElementById('nav');
+const heroVisual = document.querySelector('.hero-visual');
+
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  nav.classList.toggle('scrolled', y > 60);
+  if (heroVisual && y < window.innerHeight) {
+    heroVisual.style.transform = `translateY(${y * 0.3}px) scale(1.08)`;
+  }
+}, { passive: true });
+
+/* ===== Start the tachometer sweep shortly after load ===== */
+const dial = document.querySelector('.dial');
+setTimeout(() => dial.classList.add('live'), 400);
+
+/* ===== Count-up numbers ===== */
+function countUp(el) {
+  const target = Number(el.dataset.count);
+  const start = performance.now();
+  const duration = 1800;
+
+  function step(now) {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.round(target * eased);
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+/* ===== Reveal on scroll and trigger counters ===== */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    el.classList.add('in');
+    if (el.dataset.count) countUp(el);
+    observer.unobserve(el);
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll('.reveal, [data-count]').forEach((el) => observer.observe(el));
+
+/* ===== Custom cursor with easing (mouse devices only) ===== */
+const cursor = document.querySelector('.cursor');
+
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+  let x = mouseX;
+  let y = mouseY;
+
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
+  (function follow() {
+    x += (mouseX - x) * 0.2;
+    y += (mouseY - y) * 0.2;
+    cursor.style.left = x + 'px';
+    cursor.style.top = y + 'px';
+    requestAnimationFrame(follow);
+  })();
+
+  document.querySelectorAll('a, button').forEach((el) => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('active'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+  });
+}
+
+</script>
+</body>
+</html>
